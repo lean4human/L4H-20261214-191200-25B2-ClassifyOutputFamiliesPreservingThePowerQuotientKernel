@@ -9,11 +9,13 @@ def wishpool_target_prop : Prop :=
     (∀ t : T, (t : G) = 1 → c t = 1) →
     (∀ (h : H) (t : T), κ ((h : G) * (t : G)) =
       (ρ h : G) * (c t : G) * (t : G)) →
+    let iterate (f : H → H) (k : ℕ) (x : H) : H :=
+      Nat.rec (motive := fun _ => H) x (fun _ d => f d) k
     let kernelConditions : Subgroup G → Prop := fun K =>
       K.Normal ∧
-      (∀ h : H, (Function.iterate (ρ : H → H) n h : G) * (h : G)⁻¹ ∈ K) ∧
+      (∀ h : H, (iterate (ρ : H → H) n h : G) * (h : G)⁻¹ ∈ K) ∧
       (∀ t : T,
-        (↑(Function.iterate (fun d : H => ρ d * c t) n (1 : H)) : G) ∈ K) ∧
+        (↑(iterate (fun d : H => ρ d * c t) n (1 : H)) : G) ∈ K) ∧
       (∀ h : H, (h : G) ∈ K → (ρ h : G) ∈ K)
     ∀ (N : Subgroup G) [N.Normal], kernelConditions N →
       (∀ K : Subgroup G, kernelConditions K → N ≤ K) →

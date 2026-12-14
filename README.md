@@ -21,6 +21,22 @@ Let $M_n$ be the quotient of the coset-generator Zappa–Szép product $G\bowtie
 $$\nu(c)=\rho^{n-1}(c)\cdots\rho(c)c\qquad(c\in H).$$
 Powers of maps denote iteration.
 
+## Source attribution
+
+Authors: Fırat Ateş
+
+Location: Section seven, problem seven dot two, printed page thirty-three. 第七节，问题七点二，印刷页第三十三页。
+
+Fırat Ateş posed the classification problem, determined the kernel in theorem five dot thirteen, and proved the equivalence with trivial intersection in remark five dot fifteen. Fırat Ateş 提出该分类问题，在定理五点一三确定了核，并在备注五点一五证明了它与平凡交条件的等价性。
+
+Previous manuscript commit: `d08e9e1551f3a172a247e3fa4fce290e63597579`
+
+## 中文题面
+
+对于上述任意 $G$、$H$ 和 $n$，用 $\kappa$ 刻画满足对每个 $x\in X$ 均有 $\theta_x(N)\subseteq N$ 的可容许族。刻画可以使用相对于右横截面 $T$ 的参数 $\rho$ 和 $(c_t)_{t\in T}$。
+
+等价地，刻画 $M_n$ 中嵌入的 $G/N$ 的像何时与 $\overline K$ 交于平凡子群。这里 $\overline K$ 是原自由因子 $F(X)$ 的像。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
