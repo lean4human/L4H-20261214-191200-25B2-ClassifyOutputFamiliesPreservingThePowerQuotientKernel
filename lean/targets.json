@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb",
-      "source": {
-        "revision": "3e69527d6db23716849148075d287eb79cf44d55",
-        "path": "README.md",
-        "sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2",
-        "authors": [
-          "Fırat Ateş"
-        ],
-        "locator": "Section seven, problem seven dot two, printed page thirty-three. 第七节，问题七点二，印刷页第三十三页。",
-        "prior_credit": "Fırat Ateş posed the classification problem, determined the kernel in theorem five dot thirteen, and proved the equivalence with trivial intersection in remark five dot fifteen. Fırat Ateş 提出该分类问题，在定理五点一三确定了核，并在备注五点一五证明了它与平凡交条件的等价性。"
-      },
       "reading": {
         "en": {
           "statement": "For every choice of $G$, $H$, and $n$ as above, characterize in terms of $\\kappa$ the admissible families for which every $x\\in X$ satisfies $\\theta_x(N)\\subseteq N$. Relative to a right transversal $T$, the parameters $\\rho$ and $(c_t)_{t\\in T}$ may be used in the characterization.\n\nEquivalently, characterize when in $M_n$ the embedded image of $G/N$ has trivial intersection with $\\overline K$. Here $\\overline K$ is the image of the original free factor $F(X)$.",
@@ -35,7 +23,43 @@
           "title": "Ateş 关于幂关系商中保持核的输出族分类问题",
           "value": "以初始输出映射给出刻画，可以判定在幂关系商中原自由因子的像何时与底群的像交于平凡子群。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=2、H={1}、H=G、N={1} 和 N=G 都在量词范围内。H=G 时只有一个状态，闭包条件保证该状态保持 N。N={1} 时每个输出固定 1，N=G 时所有输出值已经属于 N。",
+        "correspondence": {
+          "conclusion": "对每个代表 a∈G 和每个 g∈N，θ_{Ha}(g)=κ(a)⁻¹κ(ag) 属于 N，当且仅当每个 t,u∈T 和 h∈H 满足 q(t)=q(hu) ⇒ q(cₜh)=q(ρ(h)cᵤ)。原问题的平凡交表述通过备注 5.15 与左端等价。",
+          "correspondence": "由商同态的核判据，左端等价于 q(a)=q(b) ⇒ q(κ(a))=q(κ(b))。必要性取 a=t、b=hu 并右消去 q(u)。充分性将 a、b 写作 h₁t、h₂u 并取 h=h₁⁻¹h₂，再用 ρ 的乘法性。证明对每个合格 T 成立，因此是否通过判据由原始输出族和 N 决定。",
+          "definitions": "状态由右陪集 Ha 索引，κ 是 H 状态的输出。T 是含单位元的右横截面，ρ 是 κ 在 H 上的限制，参数 cₜ 由 κ(t)=cₜt 确定。Mₙ 是在 G ⋈ F(X) 中施加所有 xⁿ=1 所得的商。N 是 G→Mₙ 的核，q 是 G→G/N 的商同态。G/N 的自然嵌入像与原自由因子 F(X) 的像均取在 Mₙ 中。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=25 https://arxiv.org/pdf/2612.18299v1#page=26",
+          "hypotheses": "范围为任意有限群 G、任意子群 H 和任意 n≥2。采用满足余循环式的双射输出族，且 κ 保持 H 的右陪集。Lean 以含一的右横截面、逐元素唯一代表、H 的自同构 ρ、c₁=1 和 κ(ht)=ρ(h)cₜt 给出等价参数化。对 N 要求正规、包含定理 5.13 所给两族元素、在 ρ 下满足交子群闭包，以及对所有满足相同条件的正规子群的包含最小性。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=25",
+          "reviewer": "site-review-BfMRQcjPF6BzEF-pE47XxaoIDVBtFNsEeDURrbUh1ZA",
+          "scope": "逐字引文取自冻结 README 的题面与定义及冻结 Target。中文题面、登记归功、PDF 页码、修订实施件和判据推导均按固定材料核对。审查基于静态文本、字节与书面数学论证。",
+          "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日。第 7 节问题 7.2 在印刷与 PDF 第 33 页。第 27 页备注 5.15 末句指定以初始输出 κ 刻画 S = N。冻结 README 第 5、7、36、38 行保留原问的两种表述。https://arxiv.org/pdf/2612.18299v1#page=27 https://arxiv.org/pdf/2612.18299v1#page=33"
+        },
+        "dependencies": "Mathlib 的有限群、子群、乘法等价、集合子类型及商同态承载目标。局部 Nat.rec 计算两种迭代。式 (9) 与 (14) 给出参数化，定理 5.13 识别实际的核，命题 5.12 与备注 5.15 识别平凡交。固定候选证明的双向消去只需商群、横截面分解及 κ 的公式。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=24 https://arxiv.org/pdf/2612.18299v1#page=25 https://arxiv.org/pdf/2612.18299v1#page=26",
+        "domains": "G 有限，H 可以非正规，n 为不小于二的自然数。每个合格横截面都有自己的参数。商群构造以 N 的正规性为依据，所有状态与所有 N 中的输入均受全状态结论约束。",
+        "evidence": {
+          "audit_sha256": "82f7411b3810eb9a3bf1ffc3410dace2b434d0018d8c57e9ad350fae9da23e42",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4a388ba0cea49f62c7d1c7faa766e45beb1e95a335e73b5b0cceba1108d4e503"
+        },
+        "nonvacuity": "各状态取恒等输出时 ρ=id、cₜ=1，故 N={1} 且判据成立。另取 G=S₄、r=(1234)、H=⟨r⟩、n=2、ρ=id，令横截面含 1 与 t=(12)(34)，取 cₜ=r、其余参数取 1。此时 N 为正规 Klein 四元群，q(t)=q(1)，而 q(cₜ)≠1，故判据失败。",
+        "preparer": "site-publication-3e69527d6db23716849148075d287eb79cf44d55",
+        "reviewer": "site-review-BfMRQcjPF6BzEF-pE47XxaoIDVBtFNsEeDURrbUh1ZA",
+        "source_sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2",
+        "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb"
+      },
+      "source": {
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Section seven, problem seven dot two, printed page thirty-three. 第七节，问题七点二，印刷页第三十三页。",
+        "path": "README.md",
+        "prior_credit": "Fırat Ateş posed the classification problem, determined the kernel in theorem five dot thirteen, and proved the equivalence with trivial intersection in remark five dot fifteen. Fırat Ateş 提出该分类问题，在定理五点一三确定了核，并在备注五点一五证明了它与平凡交条件的等价性。",
+        "revision": "3e69527d6db23716849148075d287eb79cf44d55",
+        "sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2"
+      },
+      "state": "ready",
+      "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb"
     }
   }
 }
