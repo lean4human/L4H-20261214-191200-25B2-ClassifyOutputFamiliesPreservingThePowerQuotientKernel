@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "eb5cc8441ed22d6d9ffd1292fd2d9061653f4d90e2cb3cdc743c272f39ceb30b",
+      "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb",
       "source": {
-        "revision": "d08e9e1551f3a172a247e3fa4fce290e63597579",
+        "revision": "3e69527d6db23716849148075d287eb79cf44d55",
         "path": "README.md",
-        "sha256": "bfbb21090351ca802f6ecfc49e25130cf398ab11b6102c353891b00816aa45ea",
+        "sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2",
         "authors": [
           "Fırat Ateş"
         ],
