@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-191200-25B2-ClassifyOutputFamiliesPreservingThePowerQuotientKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "eb5cc8441ed22d6d9ffd1292fd2d9061653f4d90e2cb3cdc743c272f39ceb30b",
+      "source": {
+        "revision": "d08e9e1551f3a172a247e3fa4fce290e63597579",
+        "path": "README.md",
+        "sha256": "bfbb21090351ca802f6ecfc49e25130cf398ab11b6102c353891b00816aa45ea",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Section seven, problem seven dot two, printed page thirty-three. 第七节，问题七点二，印刷页第三十三页。",
+        "prior_credit": "Fırat Ateş posed the classification problem, determined the kernel in theorem five dot thirteen, and proved the equivalence with trivial intersection in remark five dot fifteen. Fırat Ateş 提出该分类问题，在定理五点一三确定了核，并在备注五点一五证明了它与平凡交条件的等价性。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of $G$, $H$, and $n$ as above, characterize in terms of $\\kappa$ the admissible families for which every $x\\in X$ satisfies $\\theta_x(N)\\subseteq N$. Relative to a right transversal $T$, the parameters $\\rho$ and $(c_t)_{t\\in T}$ may be used in the characterization.\n\nEquivalently, characterize when in $M_n$ the embedded image of $G/N$ has trivial intersection with $\\overline K$. Here $\\overline K$ is the image of the original free factor $F(X)$.",
+          "title": "Ateş’s classification problem for families preserving the kernel after imposing power relations",
+          "value": "A characterization in terms of the initial output map determines when the original free factor retains trivial intersection with the image of the base group in the quotient by the power relations."
+        },
+        "zh": {
+          "statement": "对于上述任意 $G$、$H$ 和 $n$，用 $\\kappa$ 刻画满足对每个 $x\\in X$ 均有 $\\theta_x(N)\\subseteq N$ 的可容许族。刻画可以使用相对于右横截面 $T$ 的参数 $\\rho$ 和 $(c_t)_{t\\in T}$。\n\n等价地，刻画 $M_n$ 中嵌入的 $G/N$ 的像何时与 $\\overline K$ 交于平凡子群。这里 $\\overline K$ 是原自由因子 $F(X)$ 的像。",
+          "title": "Ateş 关于幂关系商中保持核的输出族分类问题",
+          "value": "以初始输出映射给出刻画，可以判定在幂关系商中原自由因子的像何时与底群的像交于平凡子群。"
+        }
+      }
+    }
+  }
 }
