@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group, $H\\le G$, and $n\\ge 2$ an integer.",
+      "id": "finite-group-and-exponent",
+      "lean_fragment": "  ∀ (G : Type*) [Group G] [Finite G] (H : Subgroup G) (n : ℕ)\n    (T : Set G) (ρ : H ≃* H) (c : T → H) (κ : G ≃ G),\n    2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a right transversal containing $1$, and denote it by $T$.",
+      "id": "right-transversal",
+      "lean_fragment": "    (1 : G) ∈ T →\n    (∀ a : G, ∃! t : T, ∃ h : H, a = (h : G) * (t : G)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\kappa=\\theta_{x_H}$ and assume that every $g\\in G$ satisfies $\\kappa(g)\\in Hg$. Set $\\rho=\\kappa|_H\\in\\operatorname{Aut}(H)$. Choose a right transversal containing $1$, and denote it by $T$. For its elements write $\\kappa(t)=c_t t$ with $c_t\\in H$ and $c_1=1$. Then for $h\\in H$ and $t\\in T$ we have $\\kappa(ht)=\\rho(h)c_t t$, and for $a,g\\in G$ we have $\\theta_{x_{Ha}}(g)=\\kappa(a)^{-1}\\kappa(ag)$.",
+      "id": "initial-output-parameters",
+      "lean_fragment": "    (∀ t : T, (t : G) = 1 → c t = 1) →\n    (∀ (h : H) (t : T), κ ((h : G) * (t : G)) =\n      (ρ h : G) * (c t : G) * (t : G)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X=\\{x_{Ha}:Ha\\in H\\backslash G\\}$ for the states indexed by the right cosets. A family $(\\theta_x)_{x\\in X}$ of bijections $G\\to G$ is admissible if it satisfies\n$$\\theta_{x_{Ha}}(g_1g_2)=\\theta_{x_{Ha}}(g_1)\\theta_{x_{Hag_1}}(g_2)\\qquad(a,g_1,g_2\\in G).$$",
+      "id": "admissible-state-family",
+      "lean_fragment": "    (T : Set G) (ρ : H ≃* H) (c : T → H) (κ : G ≃ G),\n    2 ≤ n →\n    (1 : G) ∈ T →\n    (∀ a : G, ∃! t : T, ∃ h : H, a = (h : G) * (t : G)) →\n    (∀ t : T, (t : G) = 1 → c t = 1) →\n    (∀ (h : H) (t : T), κ ((h : G) * (t : G)) =\n      (ρ h : G) * (c t : G) * (t : G)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_n$ be the quotient of the coset-generator Zappa–Szép product $G\\bowtie F(X)$ by imposing, for each $x\\in X$, the relation $x^n=1$. Theorem 5.13 identifies the kernel of the natural map $G\\to M_n$ as the smallest normal subgroup $N$ with these properties.",
+      "id": "power-quotient-kernel",
+      "lean_fragment": "    ∀ (N : Subgroup G) [N.Normal], kernelConditions N →\n      (∀ K : Subgroup G, kernelConditions K → N ≤ K) →\n      let q : G →* G ⧸ N := QuotientGroup.mk' N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Powers of maps denote iteration.",
+      "id": "map-iteration",
+      "lean_fragment": "    let iterate (f : H → H) (k : ℕ) (x : H) : H :=\n      Nat.rec (motive := fun _ => H) x (fun _ d => f d) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains, for every $h\\in H$, the element $\\rho^n(h)h^{-1}$",
+      "id": "rho-power-generators",
+      "lean_fragment": "      (∀ h : H, (iterate (ρ : H → H) n h : G) * (h : G)⁻¹ ∈ K) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $t\\in T$, the element $\\nu(c_t)$. It also satisfies $\\rho(N\\cap H)\\subseteq N$. The product is\n$$\\nu(c)=\\rho^{n-1}(c)\\cdots\\rho(c)c\\qquad(c\\in H).$$",
+      "id": "transversal-power-generators",
+      "lean_fragment": "      (∀ t : T,\n        (↑(iterate (fun d : H => ρ d * c t) n (1 : H)) : G) ∈ K) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It also satisfies $\\rho(N\\cap H)\\subseteq N$.",
+      "id": "rho-closure",
+      "lean_fragment": "      (∀ h : H, (h : G) ∈ K → (ρ h : G) ∈ K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of $G$, $H$, and $n$ as above, characterize in terms of $\\kappa$ the admissible families for which every $x\\in X$ satisfies $\\theta_x(N)\\subseteq N$. Relative to a right transversal $T$, the parameters $\\rho$ and $(c_t)_{t\\in T}$ may be used in the characterization.",
+      "id": "all-state-preservation",
+      "lean_fragment": "((∀ a g : G, g ∈ N → (κ a)⁻¹ * κ (a * g) ∈ N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Relative to a right transversal $T$, the parameters $\\rho$ and $(c_t)_{t\\in T}$ may be used in the characterization.",
+      "id": "transversal-criterion",
+      "lean_fragment": "        (∀ (t u : T) (h : H), q (t : G) = q ((h : G) * (u : G)) →\n          q ((c t : G) * (h : G)) = q ((ρ h : G) * (c u : G))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, characterize when in $M_n$ the embedded image of $G/N$ has trivial intersection with $\\overline K$. Here $\\overline K$ is the image of the original free factor $F(X)$.",
+      "id": "original-free-factor-intersection",
+      "lean_fragment": "      let q : G →* G ⧸ N := QuotientGroup.mk' N\n      ((∀ a g : G, g ∈ N → (κ a)⁻¹ * κ (a * g) ∈ N) ↔\n        (∀ (t u : T) (h : H), q (t : G) = q ((h : G) * (u : G)) →\n          q ((c t : G) * (h : G)) = q ((ρ h : G) * (c u : G))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e69527d6db23716849148075d287eb79cf44d55",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a necessary and sufficient test on the right transversal parameters. It checks whether equality in the quotient implies the required compatibility of the correction terms and the subgroup automorphism. The test characterizes invariance of the power quotient kernel under every state output.",
+      "credit": "Fırat Ateş posed Problem 7.2, identified the kernel in Theorem 5.13, and proved the equivalence with trivial intersection in Remark 5.15. The implementation record for the problem credits the earlier implementation worker with deriving the transversal criterion. Codex checked the derivation and prepared the bilingual proof and the Lean proof candidate.",
+      "motivation": "Power relations on the coset generators can collapse part of the original group. Even after passing to the image of that group, the image can still intersect the image of the original free factor. Ateş asked how the initial output map determines when that intersection is trivial.",
+      "statement": "For every choice of $G$, $H$, and $n$ as above, characterize in terms of $\\kappa$ the admissible families for which every $x\\in X$ satisfies $\\theta_x(N)\\subseteq N$. Relative to a right transversal $T$, the parameters $\\rho$ and $(c_t)_{t\\in T}$ may be used in the characterization.\n\nEquivalently, characterize when in $M_n$ the embedded image of $G/N$ has trivial intersection with $\\overline K$. Here $\\overline K$ is the image of the original free factor $F(X)$.",
+      "title": "Ateş’s classification problem for families preserving the kernel after imposing power relations"
+    },
+    "zh": {
+      "contribution": "冻结命题用右横截面参数给出充要判据。判据检验商群中的相等关系是否推出修正参数与子群自同构的相容关系，由此刻画幂关系商的核何时被每个状态的输出映回自身。",
+      "credit": "Fırat Ateş 提出问题七点二，在定理五点一三确定核，并在备注五点一五证明平凡交的等价表述。固定实施记录将横截面判据的推导归于前次实施席。Codex 复核推导并撰写双语证明及 Lean 证明候选。",
+      "motivation": "对陪集生成元施加幂关系可以使原群的一部分塌缩。取原群在幂关系商中的像后，它和原自由因子的像仍可能有非平凡交。Ateş 问如何用初始输出映射判定这个交何时平凡。",
+      "statement": "对于上述任意 $G$、$H$ 和 $n$，用 $\\kappa$ 刻画满足对每个 $x\\in X$ 均有 $\\theta_x(N)\\subseteq N$ 的可容许族。刻画可以使用相对于右横截面 $T$ 的参数 $\\rho$ 和 $(c_t)_{t\\in T}$。\n\n等价地，刻画 $M_n$ 中嵌入的 $G/N$ 的像何时与 $\\overline K$ 交于平凡子群。这里 $\\overline K$ 是原自由因子 $F(X)$ 的像。",
+      "title": "Ateş 关于幂关系商中保持核的输出族分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-191200-25B2-ClassifyOutputFamiliesPreservingThePowerQuotientKernel",
+  "review_scope": {
+    "boundary_cases": "n=2、H={1}、H=G、N={1} 和 N=G 都在量词范围内。H=G 时只有一个状态，闭包条件保证该状态保持 N。N={1} 时每个输出固定 1，N=G 时所有输出值已经属于 N。",
+    "correspondence": {
+      "conclusion": "对每个代表 a∈G 和每个 g∈N，θ_{Ha}(g)=κ(a)⁻¹κ(ag) 属于 N，当且仅当每个 t,u∈T 和 h∈H 满足 q(t)=q(hu) ⇒ q(cₜh)=q(ρ(h)cᵤ)。原问题的平凡交表述通过备注 5.15 与左端等价。",
+      "correspondence": "由商同态的核判据，左端等价于 q(a)=q(b) ⇒ q(κ(a))=q(κ(b))。必要性取 a=t、b=hu 并右消去 q(u)。充分性将 a、b 写作 h₁t、h₂u 并取 h=h₁⁻¹h₂，再用 ρ 的乘法性。证明对每个合格 T 成立，因此是否通过判据由原始输出族和 N 决定。",
+      "definitions": "状态由右陪集 Ha 索引，κ 是 H 状态的输出。T 是含单位元的右横截面，ρ 是 κ 在 H 上的限制，参数 cₜ 由 κ(t)=cₜt 确定。Mₙ 是在 G ⋈ F(X) 中施加所有 xⁿ=1 所得的商。N 是 G→Mₙ 的核，q 是 G→G/N 的商同态。G/N 的自然嵌入像与原自由因子 F(X) 的像均取在 Mₙ 中。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=25 https://arxiv.org/pdf/2612.18299v1#page=26",
+      "hypotheses": "范围为任意有限群 G、任意子群 H 和任意 n≥2。采用满足余循环式的双射输出族，且 κ 保持 H 的右陪集。Lean 以含一的右横截面、逐元素唯一代表、H 的自同构 ρ、c₁=1 和 κ(ht)=ρ(h)cₜt 给出等价参数化。对 N 要求正规、包含定理 5.13 所给两族元素、在 ρ 下满足交子群闭包，以及对所有满足相同条件的正规子群的包含最小性。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=25",
+      "reviewer": "site-review-BfMRQcjPF6BzEF-pE47XxaoIDVBtFNsEeDURrbUh1ZA",
+      "scope": "逐字引文取自冻结 README 的题面与定义及冻结 Target。中文题面、登记归功、PDF 页码、修订实施件和判据推导均按固定材料核对。审查基于静态文本、字节与书面数学论证。",
+      "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日。第 7 节问题 7.2 在印刷与 PDF 第 33 页。第 27 页备注 5.15 末句指定以初始输出 κ 刻画 S = N。冻结 README 第 5、7、36、38 行保留原问的两种表述。https://arxiv.org/pdf/2612.18299v1#page=27 https://arxiv.org/pdf/2612.18299v1#page=33"
+    },
+    "dependencies": "Mathlib 的有限群、子群、乘法等价、集合子类型及商同态承载目标。局部 Nat.rec 计算两种迭代。式 (9) 与 (14) 给出参数化，定理 5.13 识别实际的核，命题 5.12 与备注 5.15 识别平凡交。固定候选证明的双向消去只需商群、横截面分解及 κ 的公式。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=12 https://arxiv.org/pdf/2612.18299v1#page=24 https://arxiv.org/pdf/2612.18299v1#page=25 https://arxiv.org/pdf/2612.18299v1#page=26",
+    "domains": "G 有限，H 可以非正规，n 为不小于二的自然数。每个合格横截面都有自己的参数。商群构造以 N 的正规性为依据，所有状态与所有 N 中的输入均受全状态结论约束。",
+    "nonvacuity": "各状态取恒等输出时 ρ=id、cₜ=1，故 N={1} 且判据成立。另取 G=S₄、r=(1234)、H=⟨r⟩、n=2、ρ=id，令横截面含 1 与 t=(12)(34)，取 cₜ=r、其余参数取 1。此时 N 为正规 Klein 四元群，q(t)=q(1)，而 q(cₜ)≠1，故判据失败。",
+    "preparer": "site-publication-3e69527d6db23716849148075d287eb79cf44d55",
+    "reviewer": "site-review-BfMRQcjPF6BzEF-pE47XxaoIDVBtFNsEeDURrbUh1ZA",
+    "source_sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2",
+    "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fırat Ateş"
+    ],
+    "locator": "Section seven, problem seven dot two, printed page thirty-three. 第七节，问题七点二，印刷页第三十三页。",
+    "path": "README.md",
+    "prior_credit": "Fırat Ateş posed the classification problem, determined the kernel in theorem five dot thirteen, and proved the equivalence with trivial intersection in remark five dot fifteen. Fırat Ateş 提出该分类问题，在定理五点一三确定了核，并在备注五点一五证明了它与平凡交条件的等价性。",
+    "revision": "3e69527d6db23716849148075d287eb79cf44d55",
+    "sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2"
+  },
+  "source_digest": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2",
+  "sources": {
+    "README.md": {
+      "sha256": "a42c38add32f39678956f4d5bc5308e4423af0ac7c2bc73b9851a77d186279f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G] [Finite G] (H : Subgroup G) (n : ℕ)\n    (T : Set G) (ρ : H ≃* H) (c : T → H) (κ : G ≃ G),\n    2 ≤ n →\n    (1 : G) ∈ T →\n    (∀ a : G, ∃! t : T, ∃ h : H, a = (h : G) * (t : G)) →\n    (∀ t : T, (t : G) = 1 → c t = 1) →\n    (∀ (h : H) (t : T), κ ((h : G) * (t : G)) =\n      (ρ h : G) * (c t : G) * (t : G)) →\n    let iterate (f : H → H) (k : ℕ) (x : H) : H :=\n      Nat.rec (motive := fun _ => H) x (fun _ d => f d) k\n    let kernelConditions : Subgroup G → Prop := fun K =>\n      K.Normal ∧\n      (∀ h : H, (iterate (ρ : H → H) n h : G) * (h : G)⁻¹ ∈ K) ∧\n      (∀ t : T,\n        (↑(iterate (fun d : H => ρ d * c t) n (1 : H)) : G) ∈ K) ∧\n      (∀ h : H, (h : G) ∈ K → (ρ h : G) ∈ K)\n    ∀ (N : Subgroup G) [N.Normal], kernelConditions N →\n      (∀ K : Subgroup G, kernelConditions K → N ≤ K) →\n      let q : G →* G ⧸ N := QuotientGroup.mk' N\n      ((∀ a g : G, g ∈ N → (κ a)⁻¹ * κ (a * g) ∈ N) ↔\n        (∀ (t u : T) (h : H), q (t : G) = q ((h : G) * (u : G)) →\n          q ((c t : G) * (h : G)) = q ((ρ h : G) * (c u : G))))\n",
+    "state": "preparing",
+    "target_digest": "758f3f85d81ef2de8c140efcedfe2a1062d65ba9c0c05138b4b8fd3cfad66ceb"
+  },
+  "target_id": "proposition"
+}
